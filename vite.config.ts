@@ -20,7 +20,7 @@ export default defineConfig({
         theme_color: '#0c0d10',
         background_color: '#0c0d10',
         display: 'standalone',
-        start_url: '/',
+        start_url: './',
         icons: [
           {
             src: 'pwa-192.png',
@@ -42,7 +42,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: '/index.html',
+        navigateFallback: 'index.html',
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/images\.pexels\.com\/.*/i,

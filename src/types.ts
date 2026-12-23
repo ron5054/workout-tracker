@@ -10,6 +10,11 @@ export type Exercise = {
   imageFit: 'cover' | 'contain'
 }
 
+export type SetDetail = {
+  weight: number
+  reps: number
+}
+
 export type WorkoutLog = {
   id: string
   exerciseId: string
@@ -17,7 +22,10 @@ export type WorkoutLog = {
   reps: number
   sets: number
   at: string
+  setDetails?: SetDetail[]
 }
+
+export type LogValues = Pick<WorkoutLog, 'weight' | 'reps' | 'sets' | 'setDetails'>
 
 export type StoredState = {
   version: 1

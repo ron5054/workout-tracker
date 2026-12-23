@@ -1,7 +1,8 @@
 import { ArrowRight, Trash2 } from 'lucide-react'
 import { formatDateTime, formatWeight } from '../lib/dates'
 import { MUSCLE_LABELS } from '../data/exercises'
-import type { Exercise, WorkoutLog } from '../types'
+import { describeSets, hasVariedSets } from '../lib/sets'
+import type { Exercise, LogValues, WorkoutLog } from '../types'
 import { LogForm } from './LogForm'
 import { MachineImage } from './MachineImage'
 import { Button } from './ui/button'
@@ -10,7 +11,7 @@ type ExerciseDetailProps = {
   exercise: Exercise
   logs: WorkoutLog[]
   onBack: () => void
-  onAdd: (values: { weight: number; reps: number; sets: number }) => void
+  onAdd: (values: LogValues) => void
   onRemove: (id: string) => void
 }
 
@@ -43,7 +44,9 @@ export const ExerciseDetail = ({
       <header className="space-y-1">
         <h1 className="text-[1.75rem] font-black text-zinc-50 sm:text-3xl">{exercise.name}</h1>
         <p className="text-zinc-400">{exercise.hint}</p>
-        {last ? (
+        {last && hasVariedSets(last) ? (
+          <p className="pt-2 text-lg leading-relaxed font-bold text-brand">{describeSets(last)}</p>
+        ) : last ? (
           <p className="pt-2 text-4xl font-black text-brand">{formatWeight(last.weight)}</p>
         ) : (
           <p className="pt-2 text-zinc-400">עדיין אין משקל אחרון. תרשום את הסט הראשון.</p>
@@ -57,6 +60,7 @@ export const ExerciseDetail = ({
           lastWeight={last?.weight}
           lastReps={last?.reps}
           lastSets={last?.sets}
+          lastSetDetails={last?.setDetails}
           onSubmit={onAdd}
         />
       </section>
@@ -71,16 +75,26 @@ export const ExerciseDetail = ({
           <ul className="space-y-2">
             {logs.map((log, index) => {
               const older = logs[index + 1]
-              const delta = older ? log.weight - older.weight : 0
+              const varied = hasVariedSets(log)
+              const delta = older && !varied && !hasVariedSets(older) ? log.weight - older.weight : 0
               return (
                 <li
                   key={log.id}
                   className="flex items-start justify-between gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-lg font-bold text-zinc-50">{formatWeight(log.weight)}</p>
+                    <p
+                      className={
+                        varied
+                          ? 'text-sm leading-relaxed font-semibold break-words text-zinc-50'
+                          : 'text-lg font-bold text-zinc-50'
+                      }
+                    >
+                      {varied ? describeSets(log) : formatWeight(log.weight)}
+                    </p>
                     <p className="text-sm leading-relaxed break-words text-zinc-400">
-                      {log.sets} סטים × {log.reps} חזרות · {formatDateTime(log.at)}
+                      {!varied && `${describeSets(log)} · `}
+                      {formatDateTime(log.at)}
                     </p>
                     {older && delta !== 0 && (
                       <p className={`text-xs ${delta > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>

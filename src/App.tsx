@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from './components/ui/dialog'
+import { describeSets, hasVariedSets } from './lib/sets'
 import type { MuscleGroup } from './types'
 
 export const App = () => {
@@ -23,6 +24,7 @@ export const App = () => {
 
   const selected = EXERCISES.find((item) => item.id === selectedId)
   const quick = EXERCISES.find((item) => item.id === quickId)
+  const quickLast = quick ? lastLog(quick.id) : undefined
 
   const visible = useMemo(
     () => (filter === 'all' ? EXERCISES : EXERCISES.filter((item) => item.muscle === filter)),
@@ -48,7 +50,7 @@ export const App = () => {
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
         <header className="flex flex-col items-center gap-4 pt-2 text-center">
           <h1 dir="ltr" className="flex flex-col items-center gap-3">
-            <img src="/animo-logo.png" alt="Animo" className="h-28 w-auto sm:h-32" />
+            <img src={`${import.meta.env.BASE_URL}animo-logo.png`} alt="Animo" className="h-28 w-auto sm:h-32" />
             <span className="flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-zinc-300 uppercase">
               <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-brand" />
               <span className="-mr-[0.35em]">Fitness Tracker</span>
@@ -105,16 +107,19 @@ export const App = () => {
             <DialogHeader>
               <DialogTitle>{quick.name}</DialogTitle>
               <DialogDescription>
-                {lastLog(quick.id)
-                  ? `המשקל האחרון: ${lastLog(quick.id)?.weight} ק״ג`
-                  : 'אין עדיין משקל אחרון. אפשר להתחיל מכאן.'}
+                {!quickLast
+                  ? 'אין עדיין משקל אחרון. אפשר להתחיל מכאן.'
+                  : hasVariedSets(quickLast)
+                    ? describeSets(quickLast)
+                    : `המשקל האחרון: ${quickLast.weight} ק״ג`}
               </DialogDescription>
             </DialogHeader>
             <LogForm
-              key={lastLog(quick.id)?.id ?? quick.id}
-              lastWeight={lastLog(quick.id)?.weight}
-              lastReps={lastLog(quick.id)?.reps}
-              lastSets={lastLog(quick.id)?.sets}
+              key={quickLast?.id ?? quick.id}
+              lastWeight={quickLast?.weight}
+              lastReps={quickLast?.reps}
+              lastSets={quickLast?.sets}
+              lastSetDetails={quickLast?.setDetails}
               submitLabel="שמירה וסגירה"
               onSubmit={(values) => {
                 addLog({ exerciseId: quick.id, ...values })

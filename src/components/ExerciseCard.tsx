@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowUpRight, Minus, Plus } from 'lucide-react'
 import { formatRelative, formatWeight } from '../lib/dates'
 import { MUSCLE_LABELS } from '../data/exercises'
+import { summarizeSets } from '../lib/sets'
 import type { Exercise, WorkoutLog } from '../types'
 import { MachineImage } from './MachineImage'
 import { Button } from './ui/button'
@@ -48,7 +49,7 @@ export const ExerciseCard = ({
                   {formatWeight(last.weight)}
                 </p>
                 <p className="text-xs text-zinc-400">
-                  {last.sets}×{last.reps} · {formatRelative(last.at)}
+                  {summarizeSets(last)} · {formatRelative(last.at)}
                 </p>
               </div>
               {previous && (

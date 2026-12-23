@@ -20,6 +20,7 @@ export const useLogs = () => {
         reps: input.reps,
         sets: input.sets,
         at: input.at ?? new Date().toISOString(),
+        ...(input.setDetails?.length ? { setDetails: input.setDetails } : {}),
       }
       persist([entry, ...logs])
       return entry
