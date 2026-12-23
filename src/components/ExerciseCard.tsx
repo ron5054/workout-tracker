@@ -34,7 +34,7 @@ export const ExerciseCard = ({
         <div className="space-y-2 p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-medium tracking-wide text-lime-300/90">
+              <p className="text-xs font-medium tracking-wide text-brand/90">
                 {MUSCLE_LABELS[exercise.muscle]}
               </p>
               <h2 className="text-lg font-bold text-zinc-50">{exercise.name}</h2>
@@ -44,7 +44,7 @@ export const ExerciseCard = ({
           {last ? (
             <div className="flex items-end justify-between gap-2">
               <div>
-                <p className="text-[1.75rem] leading-none font-black tracking-tight text-lime-300 sm:text-3xl">
+                <p className="text-[1.75rem] leading-none font-black tracking-tight text-brand sm:text-3xl">
                   {formatWeight(last.weight)}
                 </p>
                 <p className="text-xs text-zinc-400">

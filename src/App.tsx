@@ -46,28 +46,31 @@ export const App = () => {
   return (
     <main className="app-shell min-h-full">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-lime-300/20 bg-lime-300/10 px-3 py-1 text-xs font-semibold text-lime-300">
+        <header className="flex flex-col items-center gap-4 pt-2 text-center">
+          <h1 dir="ltr" className="flex flex-col items-center gap-3">
+            <img src="/animo-logo.png" alt="Animo" className="h-28 w-auto sm:h-32" />
+            <span className="flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-zinc-300 uppercase">
+              <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-brand" />
+              <span className="-mr-[0.35em]">Fitness Tracker</span>
+              <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-brand" />
+            </span>
+          </h1>
+
+          <div className="flex w-full max-w-md items-center justify-between gap-3 rounded-2xl border border-brand/20 bg-zinc-900/70 px-4 py-3">
+            <p className="text-sm font-semibold text-zinc-100">
+              {todayCount === 0
+                ? 'היום עוד לא נרשם אימון'
+                : `היום נרשמו ${todayCount} מכשירים`}
+            </p>
+            <p className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
               <Dumbbell className="size-3.5" />
-              שמירה מקומית במכשיר
-            </div>
-            <h1 className="text-[2rem] leading-none font-black tracking-tight text-zinc-50 sm:text-4xl">
-              המכונות שלי
-            </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              תמונת המכשיר והמשקל האחרון שעשית. הכל נשמר בטלפון, בלי חשבון ובלי ענן.
+              נשמר במכשיר
             </p>
           </div>
-          <p className="rounded-2xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-300">
-            {todayCount === 0
-              ? 'היום עוד לא נרשם אימון'
-              : `היום נרשמו ${todayCount} מכשירים`}
-          </p>
         </header>
 
         <div className="relative sticky top-[env(safe-area-inset-top)] z-20 -mx-4 border-b border-zinc-800/70 bg-[#0c0d10]/90 px-4 py-2 backdrop-blur-md before:absolute before:inset-x-0 before:bottom-full before:h-[env(safe-area-inset-top)] before:bg-[#0c0d10]/90">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto overscroll-x-contain pb-1">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto overscroll-x-contain pb-1 sm:justify-center">
             {MUSCLE_FILTERS.map((item) => (
               <Button
                 key={item.id}

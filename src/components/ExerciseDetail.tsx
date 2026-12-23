@@ -44,7 +44,7 @@ export const ExerciseDetail = ({
         <h1 className="text-[1.75rem] font-black text-zinc-50 sm:text-3xl">{exercise.name}</h1>
         <p className="text-zinc-400">{exercise.hint}</p>
         {last ? (
-          <p className="pt-2 text-4xl font-black text-lime-300">{formatWeight(last.weight)}</p>
+          <p className="pt-2 text-4xl font-black text-brand">{formatWeight(last.weight)}</p>
         ) : (
           <p className="pt-2 text-zinc-400">עדיין אין משקל אחרון. תרשום את הסט הראשון.</p>
         )}

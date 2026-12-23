@@ -10,10 +10,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'pwa-192.png', 'pwa-512.png'],
+      includeAssets: ['favicon.png', 'animo-logo.png', 'pwa-192.png', 'pwa-512.png'],
       manifest: {
-        name: 'המכונות שלי',
-        short_name: 'מכונות',
+        name: 'Animo Fitness Tracker',
+        short_name: 'Animo',
         description: 'מעקב משקלים באימון כושר, נשמר במכשיר',
         lang: 'he',
         dir: 'rtl',
@@ -123,6 +123,42 @@ export default defineConfig({
               cacheName: 'ytimg-images',
               expiration: {
                 maxEntries: 8,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/gh\/yuhonas\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'exercise-db-images',
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/raw\.githubusercontent\.com\/yuhonas\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'exercise-db-raw-images',
+              expiration: {
+                maxEntries: 80,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/(imagedelivery\.net|www\.strengthlog\.com)\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'abduction-images',
+              expiration: {
+                maxEntries: 80,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
               cacheableResponse: { statuses: [0, 200] },
