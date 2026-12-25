@@ -49,13 +49,12 @@ export const App = () => {
     <main className="app-shell min-h-full">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
         <header className="flex flex-col items-center gap-4 pt-2 text-center">
-          <h1 dir="ltr" className="flex flex-col items-center gap-3">
-            <img src={`${import.meta.env.BASE_URL}animo-logo.png`} alt="Animo" className="h-28 w-auto sm:h-32" />
-            <span className="flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-zinc-300 uppercase">
-              <span aria-hidden className="h-px w-10 bg-gradient-to-r from-transparent to-brand" />
-              <span className="-mr-[0.35em]">Fitness Tracker</span>
-              <span aria-hidden className="h-px w-10 bg-gradient-to-l from-transparent to-brand" />
-            </span>
+          <h1>
+            <img
+              src={`${import.meta.env.BASE_URL}animo-logo.png`}
+              alt="Animo"
+              className="h-28 w-auto sm:h-32"
+            />
           </h1>
 
           <div className="flex w-full max-w-md items-center justify-between gap-3 rounded-2xl border border-brand/20 bg-zinc-900/70 px-4 py-3">

@@ -12,7 +12,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'animo-logo.png', 'pwa-192.png', 'pwa-512.png'],
       manifest: {
-        name: 'Animo Fitness Tracker',
+        name: 'Animo',
         short_name: 'Animo',
         description: 'מעקב משקלים באימון כושר, נשמר במכשיר',
         lang: 'he',
